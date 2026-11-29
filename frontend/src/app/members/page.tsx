@@ -1,16 +1,20 @@
-import HeroSection from "@/components/HeroSection";
-import Footer from "@/components/home/Footer";
+import type { Metadata } from "next";
+import FAQ from "@/components/FAQ/FAQ";
+import { faqSections } from "./faqContent";
+import Timeline from "@/components/members/Timeline";
+import Footer from "@/components/Footer/Footer";
+import styles from "./page.module.css";
+export const metadata: Metadata = {
+  title: "Members | Triton Software Engineering",
+  description: "Frequently asked questions for prospective TSE members.",
+};
 
 export default function MembersPage() {
   return (
-    <main>
-      <HeroSection
-        eyebrow="Calling all designers & developers"
-        headline="Members."
-        outlineCta={{ label: "See Open Roles", href: "#roles" }}
-        solidCta={{ label: "Apply Now", href: "#apply" }}
-      />
-      <Footer />
+    <main className={styles.page}>
+      <Timeline />
+      <FAQ sections={faqSections} />
+      <Footer active="members" />
     </main>
   );
 }
