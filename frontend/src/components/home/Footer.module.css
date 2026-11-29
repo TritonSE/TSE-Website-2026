@@ -1,9 +1,10 @@
 .section {
   width: 100%;
+  background: #08090a;
+}
+.desktop {
   height: 70dvh;
   padding: 120px 120px;
-
-  background: #08090a;
 
   display: flex;
   flex-direction: column;
@@ -192,34 +193,6 @@
   flex-shrink: 0;
 }
 
-@media (max-width: 1000) {
-  .description {
-    width: 100%;
-  }
-  .p {
-    text-align: center;
-  }
-  .clockWrapper {
-    width: 100%;
-    align-items: center;
-  }
-  .section {
-    height: 100dvh;
-  }
-}
-
-@media (max-width: 700) {
-  .links {
-    width: 100%;
-  }
-  .section {
-    height: 120dvh;
-  }
-  .social {
-    width: 100%;
-  }
-}
-
 .flipText {
   position: relative;
   display: inline-block;
@@ -237,4 +210,88 @@
   position: absolute;
   top: 0;
   left: 0;
+}
+
+.mobile {
+  display: none;
+  flex-direction: column;
+  gap: 20vmin;
+
+  padding: 0 6% 36px;
+
+  overflow: hidden;
+}
+
+.mobileLinkRow {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.mobileLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mobile .link {
+  font-size: 17px;
+}
+
+.mobileSocials {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.mobileSocials .social {
+  font-size: 17px;
+}
+
+.mobileClockWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+.mobileClock {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+
+  color: #fffffb;
+  font-family: var(--font-stack-sans-notch);
+  font-size: 38vw;
+  font-weight: 500;
+  line-height: normal;
+  white-space: nowrap;
+
+  perspective: 300px;
+}
+
+.mobileClockCaption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: #9b9b9b;
+  font-family: var(--font-sometype-mono);
+  font-size: max(12px, 3vw);
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+@media (max-width: 900px) {
+  .desktop {
+    display: none;
+  }
+
+  .mobile {
+    display: flex;
+  }
 }
