@@ -71,11 +71,7 @@ export default function FAQ({
       {sections.map((section, sectionIndex) => {
         const expanded = isSectionExpanded(sectionIndex, section.items.length);
         return (
-          <div
-            className={styles.section}
-            key={section.title}
-            id={section.id}
-          >
+          <div className={styles.section} key={section.title} id={section.id}>
             <div className={styles.sectionHeader}>
               <h3 className={styles.sectionTitle}>{section.title}</h3>
               <button
