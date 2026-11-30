@@ -92,29 +92,3 @@
   flex-direction: row;
   gap: 30px;
 }
-
-/* 
-!!!! TODO !!!! 
-Placeholder button styling. Remove once placeholder button has been replaced.
-*/
-.placeholderButtonSecondary {
-  background: transparent;
-}
-.placeholderButtonPrimary {
-  background-color: white;
-  color: black;
-}
-
-.placeholderButtonPrimary,
-.placeholderButtonSecondary {
-  display: flex;
-  flex-direction: row;
-  gap: 20px;
-
-  text-transform: uppercase;
-  font-weight: bold;
-  font-family: var(--font-sometype-mono);
-  font-size: 20px;
-  padding: 12px 20px;
-  border: 2px solid white;
-}

@@ -1,6 +1,7 @@
 import Image from "next/image";
-import { type ComponentProps, type JSX } from "react";
+import { type JSX } from "react";
 
+import Button from "@/components/Button";
 import styles from "./Roles.module.css";
 
 type RoleCardData = {
@@ -49,38 +50,6 @@ const APPLY_URL =
   "https://i.pinimg.com/originals/88/14/9b/88149b0400750578f4d07d9bc3fb0fee.gif";
 const CONTACT_URL = "mailto:triton.software.engineering@gmail.com";
 
-// !!!! TODO !!!!
-// Placeholder buttons. Replace with the universal good button component later
-function GoodButtonPrimary({
-  children,
-  ...props
-}: ComponentProps<"button">): JSX.Element {
-  return (
-    <button
-      type="button"
-      className={styles.placeholderButtonPrimary}
-      {...props}
-    >
-      {children}
-      <div>{">"}</div>
-    </button>
-  );
-}
-function GoodButtonSecondary({
-  children,
-  ...props
-}: ComponentProps<"button">): JSX.Element {
-  return (
-    <button
-      type="button"
-      className={styles.placeholderButtonSecondary}
-      {...props}
-    >
-      {children}
-    </button>
-  );
-}
-
 function RoleCard({
   img,
   header,
@@ -102,18 +71,17 @@ function RoleCard({
         <div className={styles.headerBody}>{body}</div>
       </div>
       <div className={styles.buttonSection}>
-        <a href={`#${faqJump}`}>
-          <GoodButtonSecondary>View faqs</GoodButtonSecondary>
-        </a>
-        <a
+        <Button href={`#${faqJump}`} variant="dark">
+          View faqs
+        </Button>
+        <Button
           href={applicationOpen ? APPLY_URL : CONTACT_URL}
           target="_blank"
-          rel="noopener noreferrer"
+          variant="light"
+          arrow
         >
-          <GoodButtonPrimary>
-            {applicationOpen ? "Apply" : "Contact Us"}
-          </GoodButtonPrimary>
-        </a>
+          {applicationOpen ? "Apply" : "Contact Us"}
+        </Button>
       </div>
     </div>
   );
