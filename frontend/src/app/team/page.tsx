@@ -1,4 +1,6 @@
 import HeroSection from "@/components/HeroSection";
+import Footer from "@/components/home/Footer";
+import DreamTeam from "@/components/team/DreamTeam";
 
 export default function TeamPage() {
   return (
@@ -9,6 +11,8 @@ export default function TeamPage() {
         outlineCta={{ label: "Our Culture", href: "#culture" }}
         solidCta={{ label: "Join Us", href: "/members" }}
       />
+      <DreamTeam />
+      <Footer/>
     </main>
   );
 }
