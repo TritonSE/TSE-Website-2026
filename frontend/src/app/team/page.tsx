@@ -1,6 +1,8 @@
 import HeroSection from "@/components/HeroSection";
 import Footer from "@/components/home/Footer";
+import AllMembers from "@/components/team/AllMembers";
 import DreamTeam from "@/components/team/DreamTeam";
+import { getMemberImages } from "@/lib/memberImages";
 
 export default function TeamPage() {
   return (
@@ -12,6 +14,7 @@ export default function TeamPage() {
         solidCta={{ label: "Join Us", href: "/members" }}
       />
       <DreamTeam />
+      <AllMembers images={getMemberImages()} />
       <Footer/>
     </main>
   );
