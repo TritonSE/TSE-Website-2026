@@ -15,7 +15,7 @@ export default function TeamPage() {
       />
       <DreamTeam />
       <AllMembers images={getMemberImages()} />
-      <Footer/>
+      <Footer />
     </main>
   );
 }

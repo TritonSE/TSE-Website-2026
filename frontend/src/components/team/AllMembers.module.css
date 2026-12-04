@@ -37,7 +37,6 @@
   color: var(--span-color);
 }
 
-
 .navCell {
   grid-area: nav;
 }
@@ -161,7 +160,7 @@
   background: transparent;
   border: 1px solid #ffffff;
 
-  color: #ffffff; 
+  color: #ffffff;
 
   font-family: var(--font-sometype-mono);
   font-size: 15px;
