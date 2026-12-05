@@ -255,7 +255,6 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 40px;
 }
 
 .mobileClock {
@@ -278,9 +277,9 @@
   align-items: center;
   gap: 8px;
 
-  color: #9b9b9b;
+  color: #ffffff;
   font-family: var(--font-sometype-mono);
-  font-size: max(12px, 3vw);
+  font-size: 17px;
   font-weight: 500;
   letter-spacing: 0.6px;
   text-transform: uppercase;
