@@ -9,6 +9,9 @@
   --inactive-color: #acacac;
   --hover-color: #fafcfe;
   --span-color: #5c6269;
+
+  /* Height of the stuck headline (40px text + 20px padding top and bottom) */
+  --headline-height: 80px;
 }
 
 .containerRow {
@@ -30,7 +33,11 @@
   font-weight: 500;
   line-height: 100%;
 
-  scroll-margin-top: 40px;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 20px 0;
+  background: var(--background); /* hides the grid scrolling underneath */
 }
 
 .alumniYear {
@@ -46,7 +53,8 @@
   list-style: none;
 
   position: sticky;
-  top: 40px;
+  top: calc(var(--headline-height) + 20px); /* just below the stuck headline */
+  padding: 0px 15px;
 
   display: flex;
   flex-direction: column;

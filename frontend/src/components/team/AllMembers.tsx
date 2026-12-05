@@ -80,9 +80,11 @@ const categories: Category[] = [
   },
   {
     id: "test",
-    label: "TEST PROGRAM",
+    label: "TEST",
     headline: "TEST Designers and Developers",
-    matches: (role) => role.startsWith("TEST "),
+    // Check each part of combined roles like "Design Lead, TEST Design Lead"
+    matches: (role) =>
+      role.split(", ").some((part) => part.startsWith("TEST ")),
   },
 ];
 
@@ -202,7 +204,11 @@ export default function AllMembers({ images }: AllMembersProps) {
   /** Pager selection: switch, then bring the section's heading back into view. */
   function goTo(select: () => void, headlineId: string) {
     select();
-    document.getElementById(headlineId)?.scrollIntoView({ block: "start" });
+    // Scroll to the headline's row, not the headline: a stuck sticky element
+    // already counts as "in view", so scrolling to it wouldn't move the page.
+    document
+      .getElementById(headlineId)
+      ?.parentElement?.scrollIntoView({ block: "start" });
   }
 
   type PagerItem = { label: string; onSelect: () => void };
