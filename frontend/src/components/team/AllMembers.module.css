@@ -32,12 +32,6 @@
   font-size: 40px;
   font-weight: 500;
   line-height: 100%;
-
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  padding: 20px 0;
-  background: var(--background); /* hides the grid scrolling underneath */
 }
 
 .alumniYear {
