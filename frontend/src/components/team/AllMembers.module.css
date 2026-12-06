@@ -1,0 +1,184 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 200px;
+
+  padding: 100px min(200px, 10vw);
+
+  --active-color: #f4b82e;
+  --inactive-color: #acacac;
+  --hover-color: #fafcfe;
+  --span-color: #5c6269;
+
+  /* Height of the stuck headline (40px text + 20px padding top and bottom) */
+  --headline-height: 80px;
+}
+
+.containerRow {
+  display: grid;
+  grid-template-columns: 8vw minmax(0, 1fr);
+  grid-template-areas:
+    ".   headline"
+    "nav grid"
+    ".   pager";
+  column-gap: 20px;
+  row-gap: 60px;
+}
+
+.headline {
+  grid-area: headline;
+
+  font-family: var(--font-stack-sans-notch);
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 100%;
+}
+
+.alumniYear {
+  color: var(--span-color);
+}
+
+.navCell {
+  grid-area: nav;
+}
+
+/* Sticks while the member grid scrolls past, and stops at the bottom of .navCell */
+.roleList {
+  list-style: none;
+
+  position: sticky;
+  top: calc(var(--headline-height) + 20px); /* just below the stuck headline */
+  padding: 0px 15px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  text-align: right;
+}
+
+.roleButton {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+
+  color: var(--inactive-color);
+
+  font-family: var(--font-sometype-mono);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 3%;
+  text-align: right;
+}
+
+.roleButton:hover {
+  color: var(--hover-color);
+}
+
+.roleButton.active {
+  color: var(--active-color);
+}
+
+.roleButton:focus-visible,
+.pagerButton:focus-visible {
+  outline: 2px solid var(--active-color);
+  outline-offset: 4px;
+}
+
+/* Always 3 wide; rows are added as needed */
+.memberGrid {
+  grid-area: grid;
+  list-style: none;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px 20px;
+}
+
+.member {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  text-align: center;
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 1;
+  margin-bottom: 8px;
+
+  overflow: hidden;
+  background: #16181a;
+}
+
+/* Fills the square, cropping equally from both ends*/
+.photoImage {
+  object-fit: cover;
+}
+
+/* Logo scaled up to fill the square */
+.logoImage {
+  object-fit: contain;
+  padding: 22%;
+}
+
+.name {
+  font-family: var(--font-stack-sans-notch);
+  font-size: 32px;
+  font-weight: 500;
+}
+
+.titleList {
+  list-style: none;
+
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.title {
+  font-family: var(--font-stack-sans-text);
+  font-size: 20px;
+  line-height: 125%;
+}
+
+.pager {
+  grid-area: pager;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.pagerButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 14px 24px;
+  background: transparent;
+  border: 1px solid #ffffff;
+
+  color: #ffffff;
+
+  font-family: var(--font-sometype-mono);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+
+  cursor: pointer;
+}
+
+.pagerArrow {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* Keeps "next" on the right even when there is no "previous" button */
+.pagerNext {
+  margin-left: auto;
+}
