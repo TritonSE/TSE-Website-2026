@@ -9,8 +9,6 @@ type ButtonProps = {
   children: ReactNode;
   /** Renders a Next.js Link when set, otherwise a <button>. */
   href?: string;
-  /** Link target (e.g. "_blank" to open in a new tab). Only applies with href. */
-  target?: string;
   /** Color scheme. "dark" = frosted -> black on hover, "light" = solid light. */
   variant?: ButtonVariant;
   /** Show the chevron that slides right on hover. */
@@ -44,7 +42,6 @@ function Chevron() {
 export default function Button({
   children,
   href,
-  target,
   variant = "dark",
   arrow = false,
   className,
@@ -68,13 +65,7 @@ export default function Button({
 
   if (href) {
     return (
-      <Link
-        href={href}
-        className={classes}
-        onClick={onClick}
-        target={target}
-        rel={target === "_blank" ? "noopener noreferrer" : undefined}
-      >
+      <Link href={href} className={classes} onClick={onClick}>
         {content}
       </Link>
     );
