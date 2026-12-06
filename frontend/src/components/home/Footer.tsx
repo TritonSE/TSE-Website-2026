@@ -65,26 +65,6 @@ function FlipDigit({ value }: { value: string }) {
   );
 }
 
-function Clock() {
-  const { hour, minute } = useSanDiegoTime();
-
-  return (
-    <div className={styles.clockWrapper}>
-      <div className={styles.clock}>
-        <FlipDigit value={hour[0]} />
-        <FlipDigit value={hour[1]} />
-        <span className={styles.clockColon}>:</span>
-        <FlipDigit value={minute[0]} />
-        <FlipDigit value={minute[1]} />
-      </div>
-      <p className={styles.clockCaption}>
-        <span className={styles.dot} />
-        Psst! We&apos;re based in San Diego, CA
-      </p>
-    </div>
-  );
-}
-
 interface SocialProps {
   href: string;
   children: ReactNode;
@@ -137,71 +117,125 @@ function FlipText({ children }: { children: string }) {
   );
 }
 
+/*
+ * Two separate trees: CSS shows .desktop or .mobile depending on screen width
+ * (breakpoint at the bottom of Footer.module.css).
+ */
 export default function Footer() {
   const pathname = usePathname();
+  const { hour, minute } = useSanDiegoTime();
+
+  const linkClass = (href: string) =>
+    `${styles.link} ${pathname === href ? styles.active : ""}`;
 
   return (
     <footer className={styles.section}>
-      <div className={styles.row}>
-        <div className={styles.description}>
-          <p className={styles.p}>
-            At Triton Software Engineering, our mission is to craft digital
-            solutions for nonprofit organizations in our community.
-          </p>
-          <p className={styles.p}>
-            Thanks for learning more about us. Let’s work together soon!
-          </p>
+      {/* ---------- Desktop ---------- */}
+      <div className={styles.desktop}>
+        <div className={styles.row}>
+          <div className={styles.description}>
+            <p className={styles.p}>
+              At Triton Software Engineering, our mission is to craft digital
+              solutions for nonprofit organizations in our community.
+            </p>
+            <p className={styles.p}>
+              Thanks for learning more about us. Let’s work together soon!
+            </p>
+          </div>
+          <div className={styles.clockWrapper}>
+            <div className={styles.clock}>
+              <FlipDigit value={hour[0]} />
+              <FlipDigit value={hour[1]} />
+              <span className={styles.clockColon}>:</span>
+              <FlipDigit value={minute[0]} />
+              <FlipDigit value={minute[1]} />
+            </div>
+            <p className={styles.clockCaption}>
+              <span className={styles.dot} />
+              Psst! We&apos;re based in San Diego, CA
+            </p>
+          </div>
         </div>
-        <Clock />
+        <div className={styles.row}>
+          <div className={styles.links}>
+            <Link href="/" className={linkClass("/")}>
+              <FlipText>Home</FlipText>
+            </Link>
+            <Link href="/members" className={linkClass("/members")}>
+              <FlipText>Members</FlipText>
+            </Link>
+            <Link href="/about" className={linkClass("/about")}>
+              <FlipText>About</FlipText>
+            </Link>
+            <Link href="/nonprofits" className={linkClass("/nonprofits")}>
+              <FlipText>Nonprofits</FlipText>
+            </Link>
+            <Link href="/projects" className={linkClass("/projects")}>
+              <FlipText>Projects</FlipText>
+            </Link>
+            <Link href="/sponsors" className={linkClass("/sponsors")}>
+              <FlipText>Sponsors</FlipText>
+            </Link>
+          </div>
+          <div className={styles.socials}>
+            <Social href="mailto:triton.software.engineering@gmail.com">
+              Email
+            </Social>
+            <Social href="https://www.instagram.com/tse.atucsd">Insta</Social>
+            <Social href="https://linkedin.com/company/tritonsoftwareengineering">
+              LinkedIn
+            </Social>
+            <Social href="https://github.com/TritonSE">GitHub</Social>
+          </div>
+        </div>
       </div>
-      <div className={styles.row}>
-        <div className={styles.links}>
-          <Link
-            href="/"
-            className={`${styles.link} ${pathname === "/" ? styles.active : ""}`}
-          >
-            <FlipText>Home</FlipText>
-          </Link>
-          <Link
-            href="/members"
-            className={`${styles.link} ${pathname === "/members" ? styles.active : ""}`}
-          >
-            <FlipText>Members</FlipText>
-          </Link>
-          <Link
-            href="/about"
-            className={`${styles.link} ${pathname === "/about" ? styles.active : ""}`}
-          >
-            <FlipText>About</FlipText>
-          </Link>
-          <Link
-            href="/nonprofits"
-            className={`${styles.link} ${pathname === "/nonprofits" ? styles.active : ""}`}
-          >
-            <FlipText>Nonprofits</FlipText>
-          </Link>
-          <Link
-            href="/projects"
-            className={`${styles.link} ${pathname === "/projects" ? styles.active : ""}`}
-          >
-            <FlipText>Projects</FlipText>
-          </Link>
-          <Link
-            href="/sponsors"
-            className={`${styles.link} ${pathname === "/sponsors" ? styles.active : ""}`}
-          >
-            <FlipText>Sponsors</FlipText>
-          </Link>
+
+      <div className={styles.mobile}>
+        <div className={styles.mobileLinkRow}>
+          <div className={styles.mobileLinks}>
+            <Link href="/" className={linkClass("/")}>
+              <FlipText>Home</FlipText>
+            </Link>
+            <Link href="/about" className={linkClass("/about")}>
+              <FlipText>About</FlipText>
+            </Link>
+            <Link href="/projects" className={linkClass("/projects")}>
+              <FlipText>Projects</FlipText>
+            </Link>
+            <Link href="/members" className={linkClass("/members")}>
+              <FlipText>Members</FlipText>
+            </Link>
+            <Link href="/nonprofits" className={linkClass("/nonprofits")}>
+              <FlipText>Nonprofits</FlipText>
+            </Link>
+            <Link href="/sponsors" className={linkClass("/sponsors")}>
+              <FlipText>Sponsors</FlipText>
+            </Link>
+          </div>
+          <div className={styles.mobileSocials}>
+            <Social href="mailto:triton.software.engineering@gmail.com">
+              Email
+            </Social>
+            <Social href="https://www.instagram.com/tse.atucsd">Insta</Social>
+            <Social href="https://linkedin.com/company/tritonsoftwareengineering">
+              LinkedIn
+            </Social>
+            <Social href="https://github.com/TritonSE">GitHub</Social>
+          </div>
         </div>
-        <div className={styles.socials}>
-          <Social href="mailto:triton.software.engineering@gmail.com">
-            Email
-          </Social>
-          <Social href="https://www.instagram.com/tse.atucsd">Insta</Social>
-          <Social href="https://linkedin.com/company/tritonsoftwareengineering">
-            LinkedIn
-          </Social>
-          <Social href="https://github.com/TritonSE">GitHub</Social>
+
+        <div className={styles.mobileClockWrapper}>
+          <div className={styles.mobileClock}>
+            <FlipDigit value={hour[0]} />
+            <FlipDigit value={hour[1]} />
+            <span className={styles.clockColon}>:</span>
+            <FlipDigit value={minute[0]} />
+            <FlipDigit value={minute[1]} />
+          </div>
+          <p className={styles.mobileClockCaption}>
+            <span className={styles.dot} />
+            Psst! We&apos;re based in San Diego, CA
+          </p>
         </div>
       </div>
     </footer>
