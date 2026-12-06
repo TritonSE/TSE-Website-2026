@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import HeroSection from "@/components/HeroSection";
 import Image from "next/image";
 
 import Button from "@/components/Button";
 import PhotoRow from "@/components/PhotoRow";
 import Footer from "@/components/layout/Footer";
+import HeroSection from "@/components/HeroSection";
 
 import styles from "./AboutPage.module.css";
 import ScrollColorText from "./ScrollColorText";
@@ -42,15 +42,6 @@ const teamPhotos = Array.from(
   { length: 7 },
   (_, index) => `/images/about/team-${index + 1}.jpg`,
 );
-
-function Location() {
-  return (
-    <p className={styles.location}>
-      <span className={styles.locationDot} aria-hidden="true" />
-      San Diego, CA
-    </p>
-  );
-}
 
 export default function AboutPage() {
   return (
