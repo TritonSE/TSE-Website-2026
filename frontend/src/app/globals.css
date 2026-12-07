@@ -3,6 +3,8 @@
   --foreground: #171717;
 
   --gray-10: #ebeced;
+  --Silver: #ACACAC;
+  --Black: #08090A;
 }
 
 @media (prefers-color-scheme: dark) {
