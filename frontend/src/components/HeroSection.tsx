@@ -6,6 +6,7 @@ import styles from "./HeroSection.module.css";
 type CallToAction = {
   label: string;
   href: string;
+  target?: string;
 };
 
 type HeroSectionProps = {
@@ -59,11 +60,20 @@ export default function HeroSection({
           </div>
 
           <div className={styles.ctas}>
-            <Button href={outlineCta.href} variant="dark">
+            <Button
+              href={outlineCta.href}
+              target={outlineCta.target}
+              variant="dark"
+            >
               {outlineCta.label}
             </Button>
 
-            <Button href={solidCta.href} variant="light" arrow>
+            <Button
+              href={solidCta.href}
+              target={outlineCta.target}
+              variant="light"
+              arrow
+            >
               {solidCta.label}
             </Button>
           </div>
