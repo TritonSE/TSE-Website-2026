@@ -144,8 +144,6 @@
   z-index: 9999;
 
   pointer-events: none;
-
-  transform: translate(16px, 8px);
 }
 
 @media (max-width: 1150px) {
@@ -292,6 +290,19 @@
     overflow: hidden;
 
     border-radius: 12px;
+  }
+
+  .mobileMosaic .memberCard:hover {
+    z-index: 1;
+
+    transform: none;
+  }
+
+  .mobileMosaic .memberCardActive,
+  .mobileMosaic .memberCardActive:hover {
+    z-index: 2;
+
+    transform: scale(1.15);
   }
 
   .mobileGap {

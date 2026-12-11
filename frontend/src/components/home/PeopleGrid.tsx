@@ -1,9 +1,14 @@
-// PeopleGrid.tsx
-
 "use client";
 
 import Image from "next/image";
-import { useState, type PointerEvent } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type MouseEvent,
+  type PointerEvent,
+} from "react";
 
 import NameTag from "./NameTag";
 import styles from "./PeopleSection.module.css";
@@ -168,6 +173,52 @@ function getObjectPosition(name: string) {
 
 export default function PeopleGrid({ members }: PeopleGridProps) {
   const [cursor, setCursor] = useState<CursorState | null>(null);
+  const [selectedMobileName, setSelectedMobileName] = useState<string | null>(
+    null,
+  );
+  const cursorRef = useRef<HTMLDivElement | null>(null);
+
+  useLayoutEffect(() => {
+    if (!cursor || !cursorRef.current) {
+      return;
+    }
+
+    const el = cursorRef.current;
+    const rect = el.getBoundingClientRect();
+    const padding = 12;
+
+    let left = cursor.x + 16;
+    if (left + rect.width > window.innerWidth - padding) {
+      left = Math.max(padding, cursor.x - rect.width - 16);
+    }
+
+    let top = cursor.y + 8;
+    if (top + rect.height > window.innerHeight - padding) {
+      top = Math.max(padding, cursor.y - rect.height - 8);
+    }
+
+    el.style.left = `${left}px`;
+    el.style.top = `${top}px`;
+  }, [cursor]);
+
+  useEffect(() => {
+    if (!selectedMobileName) {
+      return;
+    }
+
+    const handleDismiss = () => {
+      setCursor(null);
+      setSelectedMobileName(null);
+    };
+
+    document.addEventListener("click", handleDismiss);
+    window.addEventListener("scroll", handleDismiss, { passive: true });
+
+    return () => {
+      document.removeEventListener("click", handleDismiss);
+      window.removeEventListener("scroll", handleDismiss);
+    };
+  }, [selectedMobileName]);
 
   if (members.length === 0) {
     return null;
@@ -184,6 +235,23 @@ export default function PeopleGrid({ members }: PeopleGridProps) {
       x: event.clientX,
       y: event.clientY,
     });
+  };
+
+  const handleMobileTap = (event: MouseEvent<HTMLDivElement>, name: string) => {
+    event.stopPropagation();
+
+    if (selectedMobileName === name) {
+      setCursor(null);
+      setSelectedMobileName(null);
+      return;
+    }
+
+    setCursor({
+      name,
+      x: event.clientX,
+      y: event.clientY,
+    });
+    setSelectedMobileName(name);
   };
 
   return (
@@ -242,18 +310,20 @@ export default function PeopleGrid({ members }: PeopleGridProps) {
           const offset =
             mobileRowOffsets[(slot.row - 1) % mobileRowOffsets.length];
 
+          const isActive = selectedMobileName === member.name;
+
           return (
             <div
               key={`${member.src}-mobile`}
-              className={styles.memberCard}
+              className={`${styles.memberCard} ${
+                isActive ? styles.memberCardActive : ""
+              }`}
               style={{
                 gridColumn: slot.column,
                 gridRow: slot.row,
                 translate: `${offset}px 0`,
               }}
-              onPointerEnter={(event) => handlePointerMove(event, member.name)}
-              onPointerMove={(event) => handlePointerMove(event, member.name)}
-              onPointerLeave={() => setCursor(null)}
+              onClick={(event) => handleMobileTap(event, member.name)}
             >
               <Image
                 src={member.src}
@@ -272,10 +342,11 @@ export default function PeopleGrid({ members }: PeopleGridProps) {
 
       {cursor && (
         <div
+          ref={cursorRef}
           className={styles.nameCursor}
           style={{
-            left: cursor.x,
-            top: cursor.y,
+            left: cursor.x + 16,
+            top: cursor.y + 8,
           }}
         >
           <NameTag name={cursor.name} />
