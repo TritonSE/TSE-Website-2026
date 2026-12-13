@@ -11,7 +11,7 @@ type ButtonProps = {
   href?: string;
   /** Link target (e.g. "_blank" to open in a new tab). Only applies with href. */
   target?: string;
-  /** Color scheme. "dark" = frosted -> black on hover, "light" = solid light. */
+  /** Color scheme. "dark" = black -> frosted on hover, "light" = solid light. */
   variant?: ButtonVariant;
   /** Show the chevron that slides right on hover. */
   arrow?: boolean;
