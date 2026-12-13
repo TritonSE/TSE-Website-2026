@@ -27,6 +27,15 @@
   transition: all 0.3s;
 }
 
+.body a {
+  color: var(--Gold);
+  opacity: 1;
+
+  &:hover {
+    opacity: 0.6;
+  }
+}
+
 .blurb .body {
   width: clamp(100px, 60%, 670px);
 }

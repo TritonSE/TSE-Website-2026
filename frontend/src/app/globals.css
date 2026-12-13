@@ -5,6 +5,7 @@
   --gray-10: #ebeced;
   --Silver: #acacac;
   --Black: #08090a;
+  --Gold: #f4b82e;
 }
 
 @media (prefers-color-scheme: dark) {

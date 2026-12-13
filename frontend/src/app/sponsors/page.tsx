@@ -56,7 +56,7 @@ export default function SponsorsPage() {
         eyebrow="Support our pro-bono services"
         headline="Sponsors."
         outlineCta={{
-          label: "Partnering Benefits",
+          label: "Benefits",
           href: LINKS.sponsorship,
           target: "_blank",
         }}
@@ -84,6 +84,12 @@ export default function SponsorsPage() {
             exclusive recruitment pipelines, elevated campus visibility, and
             direct engagement with UC San Diego&apos;s brightest engineers and
             designers.
+            <br />
+            <br />
+            <span>
+              Check out our <a href={LINKS.sponsorship}>sponsorship deck</a> for
+              a closer look at the benefits we can provide you
+            </span>
           </div>
         </div>
         <div className={styles.cardContainer}>
