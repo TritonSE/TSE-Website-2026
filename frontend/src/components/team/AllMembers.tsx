@@ -3,7 +3,8 @@
 import Image from "next/image";
 import { useState } from "react";
 
-import { allPeople, type Member, type PersonId, type Role } from "@/lib/people";
+import buttonStyles from "@/components/Button.module.css";
+import { allPeople, type Member, type Role } from "@/lib/people";
 import { memberImageKey } from "@/lib/memberImageKey";
 
 import styles from "./AllMembers.module.css";
@@ -141,34 +142,23 @@ function entriesForYear(year: number): Entry[] {
   );
 }
 
-/**
- * Photos are matched by name, so when two people share a name, list here which
- * person ID the photo belongs to. Keys are photo filenames without the extension.
- */
-const photoOwners: Record<string, PersonId> = {
-  vivian_liu: "Vivian Liu 1",
-};
-
 function photoFor(
   person: Member,
   images: Record<string, string>,
 ): string | undefined {
-  const key = memberImageKey(person.name);
-  const owner = photoOwners[key];
-  return owner === undefined || owner === person.id ? images[key] : undefined;
+  return images[memberImageKey(person.id)];
 }
 
-/** Full arrow for the pager buttons; inherits the text color. */
+/** Full arrow for the pager; flipped for previous. */
 function PagerArrow({ direction }: { direction: "left" | "right" }) {
   return (
     <svg
-      className={styles.pagerArrow}
+      className={`${styles.pagerArrow} ${direction === "left" ? styles.pagerArrowLeft : ""}`}
       width="16"
       height="12"
       viewBox="0 0 16 12"
       fill="none"
       aria-hidden="true"
-      style={direction === "left" ? { transform: "scaleX(-1)" } : undefined}
     >
       <path
         d="M1 6H15M10 1L15 6L10 11"
@@ -224,25 +214,32 @@ export default function AllMembers({ images }: AllMembersProps) {
         {prev && (
           <button
             type="button"
-            className={styles.pagerButton}
+            className={`${buttonStyles.button} ${buttonStyles.dark} ${styles.pagerPrev}`}
             aria-controls={controls}
             aria-label={`Previous: ${prev.label}`}
             onClick={prev.onSelect}
           >
-            <PagerArrow direction="left" />
-            {prev.label}
+            <span
+              className={`${buttonStyles.icon} ${styles.pagerIconPrev}`}
+              aria-hidden="true"
+            >
+              <PagerArrow direction="left" />
+            </span>
+            <span className={buttonStyles.label}>{prev.label}</span>
           </button>
         )}
         {next && (
           <button
             type="button"
-            className={`${styles.pagerButton} ${styles.pagerNext}`}
+            className={`${buttonStyles.button} ${buttonStyles.dark} ${styles.pagerNext}`}
             aria-controls={controls}
             aria-label={`Next: ${next.label}`}
             onClick={next.onSelect}
           >
-            {next.label}
-            <PagerArrow direction="right" />
+            <span className={buttonStyles.label}>{next.label}</span>
+            <span className={buttonStyles.icon} aria-hidden="true">
+              <PagerArrow direction="right" />
+            </span>
           </button>
         )}
       </nav>

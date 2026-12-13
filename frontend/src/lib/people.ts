@@ -1232,6 +1232,7 @@ const rawPeople = [
   {
     id: "William Wu 1",
     roles: ["Developer"],
+    graduation: 2026,
   },
   {
     id: "Yifei Xue 0",
@@ -1387,6 +1388,7 @@ const rawPeople = [
   {
     id: "Himir Desai 0",
     roles: ["Developer"],
+    graduation: 2026,
   },
   {
     id: "Anh Pham 0",
@@ -1412,6 +1414,7 @@ const rawPeople = [
   {
     id: "Jeff Umanzor 0",
     roles: ["Developer"],
+    graduation: 2026,
   },
   {
     id: "Jennifer Zhu 0",
@@ -1440,7 +1443,6 @@ const rawPeople = [
   {
     id: "Koji Nakazawa 0",
     roles: ["Developer"],
-    graduation: 2026,
   },
   {
     id: "Lucas Yan 0",
@@ -1453,6 +1455,7 @@ const rawPeople = [
   {
     id: "Michael Wang 0",
     roles: ["Developer"],
+    graduation: 2026,
   },
   {
     id: "Ming Lu 0",
@@ -1478,6 +1481,7 @@ const rawPeople = [
   {
     id: "Pranav Puttagunta 0",
     roles: ["Developer"],
+    graduation: 2026,
   },
   {
     id: "Raghav Sreekumar 0",
@@ -1498,6 +1502,7 @@ const rawPeople = [
   {
     id: "Sungwoo Cho 0",
     roles: ["Developer"],
+    graduation: 2026,
   },
   {
     id: "Thomas Rocha 0",
@@ -1555,6 +1560,166 @@ const rawPeople = [
   {
     id: "Waleed Siddiqui 0",
     roles: ["TEST Developer", "Developer"],
+  },
+  {
+    id: "Dhiya Arvind 0",
+    roles: ["Designer"],
+  },
+  {
+    id: "Donna Jang 0",
+    roles: ["Designer"],
+  },
+  {
+    id: "Hsin-Yuan Lu 0",
+    roles: ["Designer"],
+  },
+  {
+    id: "Isabelle Wang 0",
+    roles: ["Designer"],
+  },
+  {
+    id: "Justin Luu 0",
+    roles: ["Designer"],
+  },
+  {
+    id: "Masha Kuritsyn 0",
+    roles: ["Designer"],
+  },
+  {
+    id: "Sophia Ho 0",
+    roles: ["Designer"],
+  },
+  {
+    id: "Sophia Xie 0",
+    roles: ["Designer"],
+  },
+  {
+    id: "Swan Chen 0",
+    roles: ["Designer"],
+  },
+  {
+    id: "Aavhaan Nema 0",
+    roles: ["Developer"],
+  },
+  {
+    id: "Alex Meng 0",
+    roles: ["Developer"],
+  },
+  {
+    id: "Amolika Sudhir 0",
+    roles: ["Developer"],
+  },
+  {
+    id: "Baixuan Chen 0",
+    roles: ["Developer"],
+  },
+  {
+    id: "Brian Jing 0",
+    roles: ["Developer"],
+  },
+  {
+    id: "Sofia Song 0",
+    roles: ["Developer"],
+  },
+  {
+    id: "Christopher Zhang 0",
+    roles: ["Developer"],
+  },
+  {
+    id: "Dhruv Lalchandani 0",
+    roles: ["Developer"],
+  },
+  {
+    id: "Erica Lu 0",
+    roles: ["Developer"],
+  },
+  {
+    id: "Gavin Peeler 0",
+    roles: ["Developer"],
+  },
+  {
+    id: "James Cui 0",
+    roles: ["Developer"],
+  },
+  {
+    id: "Kevin Fong 0",
+    roles: ["Developer"],
+  },
+  {
+    id: "Maheet Anand 0",
+    roles: ["Developer"],
+  },
+  {
+    id: "Medha Kappagantu 0",
+    roles: ["Developer"],
+  },
+  {
+    id: "Minsung Kim 0",
+    roles: ["Developer"],
+  },
+  {
+    id: "Namita Gaidhani 0",
+    roles: ["Developer"],
+  },
+  {
+    id: "Nicholas Tran 0",
+    roles: ["Developer"],
+  },
+  {
+    id: "Phylicia Wang 0",
+    roles: ["Developer"],
+  },
+  {
+    id: "Sam Griffiths 0",
+    roles: ["Developer"],
+  },
+  {
+    id: "Shengkai Huang 0",
+    roles: ["Developer"],
+  },
+  {
+    id: "Wendy Liu 0",
+    roles: ["Developer"],
+  },
+  {
+    id: "Bryan Lumbi 0",
+    roles: ["TEST Developer"],
+  },
+  {
+    id: "Gogo Zhou 0",
+    roles: ["TEST Developer"],
+  },
+  {
+    id: "Kaden Mistry 0",
+    roles: ["TEST Developer"],
+  },
+  {
+    id: "Rameen Sattar 0",
+    roles: ["TEST Developer"],
+  },
+  {
+    id: "Trang Nguyen 0",
+    roles: ["TEST Developer"],
+  },
+  {
+    id: "William Sun 0",
+    roles: ["TEST Developer"],
+  },
+  {
+    id: "Ashaley Jiang 0",
+    roles: ["TEST Designer"],
+  },
+  {
+    id: "Jonathan Conte 0",
+    roles: ["TEST Designer"],
+  },
+  {
+    id: "Kaylee Kim 0",
+    roles: ["TEST Designer"],
+  },
+  {
+    id: "Nidhi Ramiah 0",
+    roles: ["TEST Designer"],
   },
 ] as const satisfies readonly RawPerson[];
 

@@ -81,7 +81,8 @@
 }
 
 .roleButton:focus-visible,
-.pagerButton:focus-visible {
+.pagerPrev:focus-visible,
+.pagerNext:focus-visible {
   outline: 2px solid var(--active-color);
   outline-offset: 4px;
 }
@@ -153,32 +154,32 @@
   gap: 20px;
 }
 
-.pagerButton {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
+/* Keeps "next" on the right even when there is no "previous" button */
+.pagerNext {
+  margin-left: auto;
+}
 
-  padding: 14px 24px;
-  background: transparent;
-  border: 1px solid #ffffff;
-
-  color: #ffffff;
-
-  font-family: var(--font-sometype-mono);
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0.6px;
-  text-transform: uppercase;
-
-  cursor: pointer;
+.pagerIconPrev {
+  margin-left: 0;
+  margin-right: 10px;
 }
 
 .pagerArrow {
   display: block;
   flex-shrink: 0;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Keeps "next" on the right even when there is no "previous" button */
-.pagerNext {
-  margin-left: auto;
+.pagerArrowLeft {
+  transform: scaleX(-1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pagerNext:hover .pagerArrow {
+    transform: translateX(6px);
+  }
+
+  .pagerPrev:hover .pagerArrowLeft {
+    transform: scaleX(-1) translateX(6px);
+  }
 }

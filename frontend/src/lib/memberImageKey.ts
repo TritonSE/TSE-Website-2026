@@ -1,8 +1,9 @@
 /**
- * Turns a person's name into the filename stem used in public/members/
+ * Turns a person ID ("Vivian Liu 0") into the filename stem used in
+ * public/members/ (vivian_liu_0).
  */
-export function memberImageKey(name: string): string {
-  return name
+export function memberImageKey(id: string): string {
+  return id
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "") // strip accents
     .toLowerCase()
