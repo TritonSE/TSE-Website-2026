@@ -3,12 +3,12 @@
   background: #08090a;
 }
 .desktop {
-  height: 70dvh;
+  min-height: 70dvh;
   padding: 120px 120px;
 
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  gap: 80px;
 }
 
 .row {
