@@ -258,7 +258,10 @@ export default function PeopleGrid({ members }: PeopleGridProps) {
     <>
       <div className={`${styles.mosaic} ${styles.desktopMosaic}`}>
         {positions.map((position, index) => {
-          const member = members[(index * 7) % members.length];
+          const member = members[index];
+          if (!member) {
+            return null;
+          }
 
           return (
             <div

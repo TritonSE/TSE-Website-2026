@@ -1,39 +1,15 @@
-import fs from "node:fs";
-import path from "node:path";
+import { connection } from "next/server";
 
 import Button from "@/components/Button";
+import { getHomeGridMembers } from "@/lib/homePeople";
 
 import PeopleGrid from "./PeopleGrid";
 import styles from "./PeopleSection.module.css";
 
-interface Member {
-  name: string;
-  src: string;
-}
-
-function getMembers(): Member[] {
-  const membersDirectory = path.join(process.cwd(), "public", "members");
-
-  return fs
-    .readdirSync(membersDirectory)
-    .filter((file) => /\.(png|jpe?g|webp)$/i.test(file))
-    .sort()
-    .map((file) => {
-      const name = file
-        .replace(/\.[^/.]+$/, "")
-        .split("_")
-        .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-        .join(" ");
-
-      return {
-        name,
-        src: `/members/${file}`,
-      };
-    });
-}
-
-export default function PeopleSection() {
-  const members = getMembers();
+export default async function PeopleSection() {
+  // Re-run per request so the mosaic picks a new random set and order.
+  await connection();
+  const members = getHomeGridMembers();
 
   return (
     <section className={styles.section}>
