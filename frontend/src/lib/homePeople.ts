@@ -44,9 +44,8 @@ function toGridMember(
 }
 
 /**
- * All current PVP and exec, once each, plus enough random current designers,
- * developers, and TEST members to fill the mosaic. No repeats. Shuffled so
- * each refresh places them in different cells.
+ * Shuffled All current PVP and exec and current designers,
+ * developers, and TEST members to fill the mosaic. No repeats
  */
 export function getHomeGridMembers(): HomeGridMember[] {
   const images = getMemberImages();
