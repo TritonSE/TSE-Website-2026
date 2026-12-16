@@ -305,11 +305,11 @@
     z-index: 20;
   }
 
-  .navbarOpen .logo,
-  .navbarOpen .hamburger {
+  .logo,
+  .hamburger {
     position: relative;
 
-    z-index: 2;
+    z-index: 3;
   }
 
   .mobileMenu {
@@ -324,6 +324,8 @@
     background: #000;
 
     overflow-y: auto;
+
+    pointer-events: none;
   }
 
   .mobilePages {
@@ -346,6 +348,8 @@
     padding: 0;
 
     list-style: none;
+
+    pointer-events: auto;
   }
 
   .mobilePages li {
@@ -414,6 +418,8 @@
     right: 30px;
 
     bottom: 72px;
+
+    pointer-events: none;
   }
 }
 
