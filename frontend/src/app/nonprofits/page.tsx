@@ -115,130 +115,38 @@ export default function NonprofitsPage() {
 
           <div className={styles.reasonsGrid}>
             <div className={styles.reasonCard}>
-              <div className={styles.iconTile}>
-                <img
-                  src="/images/nonprofits/icon-bg.png"
-                  alt=""
-                  aria-hidden="true"
-                  className={`${styles.iconTileBg} ${styles.iconTileBgTopLeft}`}
-                />
-                <div className={styles.iconTileOverlay} aria-hidden="true" />
-                <img
-                  src="/images/nonprofits/icon-verified.svg"
-                  alt=""
-                  aria-hidden="true"
-                  className={styles.iconGraphic}
-                />
-              </div>
-              <div className={styles.reasonText}>
-                <h3 className={styles.reasonTitle}>Pro-Bono Innovation</h3>
-                <p className={styles.reasonDescription}>
-                  Gain access to professional-grade web and software development
-                  at completely zero cost, allowing you to maximize your budget.
-                </p>
-              </div>
+              <h3 className={styles.reasonTitle}>Pro-Bono Innovation</h3>
+              <p className={styles.reasonDescription}>
+                Gain access to professional-grade web and software development
+                at completely zero cost, allowing you to maximize your budget.
+              </p>
             </div>
 
             <div className={styles.reasonCard}>
-              <div className={styles.iconTile}>
-                <img
-                  src="/images/nonprofits/icon-bg.png"
-                  alt=""
-                  aria-hidden="true"
-                  className={`${styles.iconTileBg} ${styles.iconTileBgTopRight}`}
-                />
-                <div className={styles.iconTileOverlay} aria-hidden="true" />
-                <img
-                  src="/images/nonprofits/icon-history.svg"
-                  alt=""
-                  aria-hidden="true"
-                  className={styles.iconGraphic}
-                />
-              </div>
-              <div className={styles.reasonText}>
-                <h3 className={styles.reasonTitle}>
-                  Agile, Time-Tested Solutions
-                </h3>
-                <p className={styles.reasonDescription}>
-                  Our student teams bring fresh perspectives and cutting-edge
-                  skills to deliver robust solutions that stand the test of
-                  time, backed by a history of successful past projects.
-                </p>
-              </div>
+              <h3 className={styles.reasonTitle}>
+                Agile, Time-Tested Solutions
+              </h3>
+              <p className={styles.reasonDescription}>
+                Our student teams bring fresh perspectives and cutting-edge
+                skills to deliver solutions that stand the test of time, backed
+                by a history of shipped projects.
+              </p>
             </div>
 
             <div className={styles.reasonCard}>
-              <div className={styles.iconTile}>
-                <img
-                  src="/images/nonprofits/icon-bg.png"
-                  alt=""
-                  aria-hidden="true"
-                  className={`${styles.iconTileBg} ${styles.iconTileBgBottomLeft}`}
-                />
-                <div className={styles.iconTileOverlay} aria-hidden="true" />
-                <div className={styles.peopleIcon} aria-hidden="true">
-                  <img
-                    src="/images/nonprofits/icon-people-bg.svg"
-                    alt=""
-                    className={`${styles.peopleIconLayer} ${styles.peopleIconBase}`}
-                  />
-                  <img
-                    src="/images/nonprofits/icon-people-1.svg"
-                    alt=""
-                    className={`${styles.peopleIconLayer} ${styles.peopleIconPart1}`}
-                  />
-                  <img
-                    src="/images/nonprofits/icon-people-2.svg"
-                    alt=""
-                    className={`${styles.peopleIconLayer} ${styles.peopleIconPart2}`}
-                  />
-                  <img
-                    src="/images/nonprofits/icon-people-3.svg"
-                    alt=""
-                    className={`${styles.peopleIconLayer} ${styles.peopleIconPart3}`}
-                  />
-                  <img
-                    src="/images/nonprofits/icon-people-4.svg"
-                    alt=""
-                    className={`${styles.peopleIconLayer} ${styles.peopleIconPart4}`}
-                  />
-                </div>
-              </div>
-              <div className={styles.reasonText}>
-                <h3 className={styles.reasonTitle}>
-                  Personalized Collaboration
-                </h3>
-                <p className={styles.reasonDescription}>
-                  Experience a flexible, iterative workflow designed around your
-                  needs, with continuous feedback to ensure the perfect
-                  solution.
-                </p>
-              </div>
+              <h3 className={styles.reasonTitle}>Personalized Collaboration</h3>
+              <p className={styles.reasonDescription}>
+                Experience a flexible, iterative workflow designed around your
+                needs, with continuous feedback to ensure the perfect solution.
+              </p>
             </div>
 
             <div className={styles.reasonCard}>
-              <div className={styles.iconTile}>
-                <img
-                  src="/images/nonprofits/icon-bg.png"
-                  alt=""
-                  aria-hidden="true"
-                  className={`${styles.iconTileBg} ${styles.iconTileBgBottomRight}`}
-                />
-                <div className={styles.iconTileOverlay} aria-hidden="true" />
-                <img
-                  src="/images/nonprofits/icon-build.svg"
-                  alt=""
-                  aria-hidden="true"
-                  className={styles.iconGraphic}
-                />
-              </div>
-              <div className={styles.reasonText}>
-                <h3 className={styles.reasonTitle}>Post-Launch Support</h3>
-                <p className={styles.reasonDescription}>
-                  We offer 1 year of complimentary technical support
-                  post-launch, ensuring your new platform runs smoothly.
-                </p>
-              </div>
+              <h3 className={styles.reasonTitle}>Post-Launch Support</h3>
+              <p className={styles.reasonDescription}>
+                We offer 1 year of complimentary technical support post-launch,
+                ensuring your new platform runs smoothly.
+              </p>
             </div>
           </div>
         </div>
