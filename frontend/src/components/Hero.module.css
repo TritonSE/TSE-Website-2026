@@ -27,42 +27,31 @@
   pointer-events: none;
 }
 
-/* Frames are stacked; each is visible for 1/8 of the 6.4s loop (0.8s). The
-   negative delay offsets each frame to its own slot, so frame 0 shows first. */
-.bulbFrame {
-  position: absolute;
-  inset: 0;
+/* One element, one animation: the sprite stacks the 8 frames vertically and
+   steps through them (0.8s each), so two frames can never overlap or leave a
+   blank gap between them. */
+.bulb {
+  background-image: url("/images/hero/bulb-sprite.svg");
+  background-repeat: no-repeat;
+  background-size: 100% 800%;
+  background-position: 0 0;
 
-  width: 100%;
-  height: 100%;
-
-  opacity: 0;
-
-  animation: bulbFrame 6.4s steps(1, end) infinite;
-  animation-delay: calc((var(--frame) - 8) * 0.8s);
+  animation: bulbFrames 6.4s steps(8, jump-none) infinite;
 }
 
-@keyframes bulbFrame {
-  0% {
-    opacity: 1;
+@keyframes bulbFrames {
+  from {
+    background-position: 0 0;
   }
 
-  12.5% {
-    opacity: 0;
-  }
-
-  100% {
-    opacity: 0;
+  to {
+    background-position: 0 100%;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bulbFrame {
+  .bulb {
     animation: none;
-  }
-
-  .bulbFrame:first-child {
-    opacity: 1;
   }
 }
 
