@@ -6,7 +6,6 @@ import styles from "./Hero.module.css";
 export default function Hero() {
   return (
     <section className={styles.hero}>
-      {/* Pixel-art lightbulb: 8-frame sprite stepped through in CSS. */}
       <div className={styles.bulb} aria-hidden="true" />
 
       <div className={styles.content}>

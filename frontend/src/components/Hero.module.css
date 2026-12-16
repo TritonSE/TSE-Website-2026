@@ -13,7 +13,6 @@
   pointer-events: none;
 }
 
-/* Pixel lightbulb, centered in the frame (500px at the 1512px design width). */
 .bulb {
   position: absolute;
   top: 49.7%;
@@ -27,9 +26,6 @@
   pointer-events: none;
 }
 
-/* One element, one animation: the sprite stacks the 8 frames vertically and
-   steps through them (0.8s each), so two frames can never overlap or leave a
-   blank gap between them. */
 .bulb {
   background-image: url("/images/hero/bulb-sprite.svg");
   background-repeat: no-repeat;

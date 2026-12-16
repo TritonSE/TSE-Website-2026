@@ -94,7 +94,6 @@ a.secondary {
   border-color: var(--button-secondary-border);
 }
 
-/* Hero background: desert photo (slightly blurred) under a radial dark overlay */
 .heroSection {
   position: absolute;
   top: 0;
@@ -109,7 +108,6 @@ a.secondary {
   background-color: #000;
 }
 
-/* Extends past the frame so the blur doesn't fade out at the edges. */
 .heroSection::before {
   content: "";
   position: absolute;
