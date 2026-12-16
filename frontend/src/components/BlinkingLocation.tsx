@@ -3,13 +3,17 @@ import styles from "./BlinkingLocation.module.css";
 type BlinkingLocationProps = {
   text?: string;
   className?: string;
+  compact?: boolean;
 };
 
 export default function BlinkingLocation({
   text = "San Diego, CA",
   className,
+  compact = false,
 }: BlinkingLocationProps) {
-  const classes = [styles.location, className].filter(Boolean).join(" ");
+  const classes = [styles.location, compact ? styles.compact : "", className]
+    .filter(Boolean)
+    .join(" ");
 
   return (
     <div className={classes}>
