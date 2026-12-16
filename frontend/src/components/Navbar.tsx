@@ -2,7 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  type Variants,
+} from "motion/react";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
@@ -22,7 +27,7 @@ const MOBILE_LINKS = [
 
 const MENU_EASE = [0.22, 1, 0.36, 1] as const;
 
-const overlayVariants = {
+const overlayVariants: Variants = {
   open: {
     opacity: 1,
     transition: { duration: 0.22, ease: "easeOut" },
@@ -33,7 +38,7 @@ const overlayVariants = {
   },
 };
 
-const listVariants = {
+const listVariants: Variants = {
   open: {
     transition: { staggerChildren: 0.06, delayChildren: 0.05 },
   },
@@ -42,7 +47,7 @@ const listVariants = {
   },
 };
 
-const itemVariants = {
+const itemVariants: Variants = {
   open: {
     opacity: 1,
     y: 0,
@@ -55,12 +60,12 @@ const itemVariants = {
   },
 };
 
-const reducedItemVariants = {
+const reducedItemVariants: Variants = {
   open: { opacity: 1, y: 0, transition: { duration: 0 } },
   closed: { opacity: 0, y: 0, transition: { duration: 0 } },
 };
 
-const locationVariants = {
+const locationVariants: Variants = {
   open: {
     opacity: 1,
     y: 0,
@@ -267,14 +272,7 @@ export default function Navbar() {
           >
             <motion.ul
               className={styles.mobilePages}
-              variants={
-                reduceMotion
-                  ? {
-                      open: { transition: { duration: 0 } },
-                      closed: { transition: { duration: 0 } },
-                    }
-                  : listVariants
-              }
+              variants={reduceMotion ? reducedItemVariants : listVariants}
             >
               {MOBILE_LINKS.map((link) => {
                 const isActive = pathname === link.href;
