@@ -10,7 +10,7 @@ import styles from "./AboutPage.module.css";
 import ScrollColorText from "./ScrollColorText";
 
 export const metadata: Metadata = {
-  title: "About | Triton Software Engineering",
+  title: "About",
   description:
     "Learn about Triton Software Engineering's mission, history, values, and community at UC San Diego.",
 };

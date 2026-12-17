@@ -3,7 +3,7 @@
   min-height: 100vh;
   box-sizing: border-box;
 
-  background: #08090a;
+  background: #000000;
 
   display: grid;
   grid-template-columns: 1fr 1.1fr;

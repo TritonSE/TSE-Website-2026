@@ -1,5 +1,5 @@
 .page {
-  --black: #08090a;
+  --black: #000000;
   --cloud: #fafcfe;
   --gold: #f4b82e;
   --silver: #acacac;
@@ -192,10 +192,10 @@
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgba(8, 9, 10, 0) 0%,
+    rgba(0, 0, 0, 0) 0%,
     var(--black) 35%,
     var(--black) 65%,
-    rgba(8, 9, 10, 0) 100%
+    rgba(0, 0, 0, 0) 100%
   );
   content: "";
 }
@@ -402,7 +402,7 @@
   }
 
   .story::after {
-    background: rgba(8, 9, 10, 0.72);
+    background: rgba(0, 0, 0, 0.72);
   }
 
   .storyCopy h2,

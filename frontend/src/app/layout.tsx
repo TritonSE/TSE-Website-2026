@@ -23,7 +23,10 @@ const stackSansText = Stack_Sans_Text({
 });
 
 export const metadata: Metadata = {
-  title: "Triton Software Engineering",
+  title: {
+    default: "TSE at UCSD",
+    template: "%s | TSE at UCSD",
+  },
   description: "Triton Software Engineering at UC San Diego",
 };
 
