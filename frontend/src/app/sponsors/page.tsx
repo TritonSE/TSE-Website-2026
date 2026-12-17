@@ -3,7 +3,7 @@ import Button from "@/components/Button";
 import HeroSection from "@/components/HeroSection";
 import styles from "./page.module.css";
 import { JSX } from "react/jsx-runtime";
-import Footer from "@/components/home/Footer";
+import Footer from "@/components/layout/Footer";
 import { LINKS } from "@/lib/links";
 
 type BlurbCardData = {

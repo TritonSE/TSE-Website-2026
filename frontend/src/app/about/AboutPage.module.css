@@ -7,14 +7,14 @@
 
   width: 100%;
   overflow: hidden;
-  background: #000;
+  background: var(--black);
   color: var(--white);
 }
 
 .hero {
   position: relative;
   height: 100svh;
-  background: #000;
+  background: var(--black);
 }
 
 .waveBackground,
@@ -192,10 +192,10 @@
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgba(0, 0, 0, 0) 0%,
-    #000 35%,
-    #000 65%,
-    rgba(0, 0, 0, 0) 100%
+    rgba(8, 9, 10, 0) 0%,
+    var(--black) 35%,
+    var(--black) 65%,
+    rgba(8, 9, 10, 0) 100%
   );
   content: "";
 }
@@ -247,7 +247,7 @@
   gap: 50px;
   align-items: center;
   padding: 85px 50px;
-  background: #000;
+  background: var(--black);
 }
 
 .valuesPhoto {
@@ -319,7 +319,7 @@
   align-items: center;
   justify-content: center;
   padding: 100px 0;
-  background: #000;
+  background: var(--black);
 }
 
 .teamCopy {
@@ -402,7 +402,7 @@
   }
 
   .story::after {
-    background: rgba(0, 0, 0, 0.72);
+    background: rgba(8, 9, 10, 0.72);
   }
 
   .storyCopy h2,

@@ -6,6 +6,7 @@ import Timeline from "@/components/members/Timeline";
 import styles from "./page.module.css";
 import Roles from "@/components/members/Roles";
 import WorkWithUs from "@/components/members/WorkWithUs";
+import Footer from "@/components/layout/Footer";
 export const metadata: Metadata = {
   title: "Members | Triton Software Engineering",
   description: "Frequently asked questions for prospective TSE members.",
@@ -24,6 +25,7 @@ export default function MembersPage() {
       <Timeline />
       <Roles />
       <FAQ sections={faqSections} />
+      <Footer />
     </main>
   );
 }

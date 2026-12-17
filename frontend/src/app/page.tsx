@@ -1,4 +1,4 @@
-import Footer from "@/components/home/Footer";
+import Footer from "@/components/layout/Footer";
 import ImpactStats from "@/components/home/ImpactStats";
 import Hero from "@/components/Hero";
 import Navbar from "@/components/Navbar";
