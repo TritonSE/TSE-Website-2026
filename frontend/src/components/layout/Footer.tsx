@@ -7,6 +7,8 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 
+import { LINKS } from "@/lib/links";
+
 import UpArrowRight from "../icons/UpArrowRight";
 import styles from "./Footer.module.css";
 
@@ -183,14 +185,10 @@ export default function Footer() {
             </Link>
           </div>
           <div className={styles.socials}>
-            <Social href="mailto:triton.software.engineering@gmail.com">
-              Email
-            </Social>
-            <Social href="https://www.instagram.com/tse.atucsd">Insta</Social>
-            <Social href="https://linkedin.com/company/tritonsoftwareengineering">
-              LinkedIn
-            </Social>
-            <Social href="https://github.com/TritonSE">GitHub</Social>
+            <Social href={LINKS.email}>Email</Social>
+            <Social href={LINKS.instagram}>Insta</Social>
+            <Social href={LINKS.linkedin}>LinkedIn</Social>
+            <Social href={LINKS.github}>GitHub</Social>
           </div>
         </div>
       </div>
@@ -218,14 +216,10 @@ export default function Footer() {
             </Link>
           </div>
           <div className={styles.mobileSocials}>
-            <Social href="mailto:triton.software.engineering@gmail.com">
-              Email
-            </Social>
-            <Social href="https://www.instagram.com/tse.atucsd">Insta</Social>
-            <Social href="https://linkedin.com/company/tritonsoftwareengineering">
-              LinkedIn
-            </Social>
-            <Social href="https://github.com/TritonSE">GitHub</Social>
+            <Social href={LINKS.email}>Email</Social>
+            <Social href={LINKS.instagram}>Insta</Social>
+            <Social href={LINKS.linkedin}>LinkedIn</Social>
+            <Social href={LINKS.github}>GitHub</Social>
           </div>
         </div>
 

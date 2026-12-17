@@ -1,0 +1,27 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  padding: 100px;
+
+  gap: 30px;
+}
+
+.headline {
+  font-family: var(--font-stack-sans-notch);
+  font-size: 40px;
+}
+
+.description {
+  font-family: var(--font-stack-sans-text);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 125%;
+
+  display: flex;
+  gap: 30px;
+}
+
+.image {
+  width: 100%;
+  height: auto;
+}

@@ -29,7 +29,7 @@ export default function WorkWithUs() {
               <h1 id="work-with-us-title">Work With Us</h1>
               <p>
                 Are you passionate about software and social impact? Are you
-                looking to join a unique and close-knit community? Join Us now
+                looking to join a unique and close-knit community? Join us now
                 to work alongside nonprofit organizations and make an impact!
               </p>
             </div>
