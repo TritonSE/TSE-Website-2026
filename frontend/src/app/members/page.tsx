@@ -8,7 +8,7 @@ import Roles from "@/components/members/Roles";
 import WorkWithUs from "@/components/members/WorkWithUs";
 import Footer from "@/components/layout/Footer";
 export const metadata: Metadata = {
-  title: "Members | Triton Software Engineering",
+  title: "Members",
   description: "Frequently asked questions for prospective TSE members.",
 };
 

@@ -21,7 +21,7 @@
 }
 
 .name {
-  color: var(--Black, #08090a);
+  color: var(--Black, #000000);
 
   font-family: var(--font-sometype-mono), "Sometype Mono", monospace;
   font-size: 14px;

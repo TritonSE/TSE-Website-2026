@@ -51,7 +51,7 @@ export default function Home() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          color: "#08090a",
+          color: "#000000",
           fontSize: "48px",
         }}
       >

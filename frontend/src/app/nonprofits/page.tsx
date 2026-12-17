@@ -9,7 +9,7 @@ import ApproachTimeline from "./ApproachTimeline";
 import styles from "./NonprofitsPage.module.css";
 
 export const metadata: Metadata = {
-  title: "Nonprofits | Triton Software Engineering",
+  title: "Nonprofits",
   description:
     "Partner with Triton Software Engineering to design and develop pro-bono software solutions for your nonprofit organization.",
 };

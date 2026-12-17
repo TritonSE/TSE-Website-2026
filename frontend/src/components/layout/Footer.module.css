@@ -1,6 +1,6 @@
 .section {
   width: 100%;
-  background: #08090a;
+  background: #000000;
 }
 .desktop {
   min-height: 70dvh;
@@ -81,7 +81,7 @@
   }
   50%,
   100% {
-    color: #08090a;
+    color: #000000;
   }
 }
 
