@@ -6,6 +6,8 @@ import styles from "./Hero.module.css";
 export default function Hero() {
   return (
     <section className={styles.hero}>
+      <div className={styles.bulb} aria-hidden="true" />
+
       <div className={styles.content}>
         <div className={styles.intro}>
           <span className={styles.eyebrow}>Triton Software Engineering</span>

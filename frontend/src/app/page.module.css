@@ -94,7 +94,6 @@ a.secondary {
   border-color: var(--button-secondary-border);
 }
 
-/* Hero background - desktop stays exactly like before */
 .heroSection {
   position: absolute;
   top: 0;
@@ -105,10 +104,36 @@ a.secondary {
 
   z-index: 1;
 
-  background-image: url("/images/great-wave.png");
-  background-size: 100% 100%;
+  overflow: hidden;
+  background-color: #000;
+}
+
+.heroSection::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  z-index: 0;
+
+  background-image: url("/images/hero/desert.jpg");
+  background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+}
+
+.heroSection::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  background: radial-gradient(
+    ellipse farthest-side at 50% 50%,
+    rgba(0, 0, 0, 0.4) 0%,
+    rgba(0, 0, 0, 0.2) 55%,
+    rgba(0, 0, 0, 0.4) 100%
+  );
+
+  pointer-events: none;
 }
 
 /* Enable hover only on non-touch devices */
@@ -139,8 +164,7 @@ a.secondary {
     letter-spacing: -1.92px;
   }
 
-  .heroSection {
-    background-size: cover;
+  .heroSection::before {
     background-position: 42% center;
   }
 }
