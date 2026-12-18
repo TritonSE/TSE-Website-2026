@@ -215,6 +215,10 @@
   display: none;
 }
 
+.mobileMenu {
+  display: none;
+}
+
 /* Mobile only */
 @media (max-width: 600px) {
   .navbar {
@@ -295,6 +299,127 @@
     top: 10px;
 
     transform: rotate(-45deg);
+  }
+
+  .navbarOpen {
+    z-index: 20;
+  }
+
+  .logo,
+  .hamburger {
+    position: relative;
+
+    z-index: 3;
+  }
+
+  .mobileMenu {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 1;
+
+    display: block;
+
+    background: #000;
+
+    overflow-y: auto;
+
+    pointer-events: none;
+  }
+
+  .mobilePages {
+    position: absolute;
+
+    top: 149px;
+
+    left: 30px;
+
+    width: calc(100% - 60px);
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 20px;
+
+    margin: 0;
+
+    padding: 0;
+
+    list-style: none;
+
+    pointer-events: auto;
+  }
+
+  .mobilePages li {
+    margin: 0;
+
+    padding: 0;
+  }
+
+  .mobileItem {
+    display: flex;
+
+    width: 100%;
+    height: 42px;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    color: inherit;
+
+    text-decoration: none;
+  }
+
+  .mobileIndex {
+    color: #85898e;
+
+    font-family: var(--font-sometype-mono);
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    line-height: 1;
+
+    letter-spacing: 0.42px;
+
+    text-transform: uppercase;
+  }
+
+  .mobileLabel {
+    color: #fffffb;
+
+    font-family: var(--font-stack-sans-notch), sans-serif;
+
+    font-size: 32px;
+
+    font-weight: 500;
+
+    line-height: 1;
+
+    letter-spacing: 0;
+
+    text-align: right;
+  }
+
+  .mobileItemActive .mobileIndex,
+  .mobileItemActive .mobileLabel,
+  .mobileItem:active .mobileIndex,
+  .mobileItem:active .mobileLabel {
+    color: #f4b82e;
+  }
+
+  .mobileLocation {
+    position: absolute;
+
+    right: 30px;
+
+    bottom: 72px;
+
+    pointer-events: none;
   }
 }
 

@@ -28,6 +28,20 @@
   text-transform: uppercase;
 }
 
+.compact {
+  gap: 8px;
+}
+
+.compact .dot {
+  width: 8px;
+  height: 8px;
+}
+
+.compact .locationText {
+  font-size: 14px;
+  letter-spacing: 0.42px;
+}
+
 @keyframes dotBlink {
   0%,
   49% {
