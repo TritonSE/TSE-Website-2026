@@ -40,6 +40,7 @@
 
 .navCell {
   grid-area: nav;
+  min-width: 0;
 }
 
 /* Sticks while the member grid scrolls past, and stops at the bottom of .navCell */
@@ -48,10 +49,14 @@
 
   position: sticky;
   top: calc(var(--headline-height) + 20px); /* just below the stuck headline */
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
   padding: 0px 15px;
 
   display: flex;
   flex-direction: column;
+  align-items: flex-end;
   gap: 10px;
 
   text-align: right;
@@ -70,6 +75,7 @@
   font-weight: 500;
   letter-spacing: 3%;
   text-align: right;
+  white-space: nowrap;
 }
 
 .roleButton:hover {
